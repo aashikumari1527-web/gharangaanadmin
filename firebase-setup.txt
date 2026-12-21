@@ -1,0 +1,31 @@
+GHAR ANGAAN — Firebase setup in your EXISTING Diet Delight Firebase project
+
+WHAT THIS PACKAGE DOES
+- Replaces the active rules document with GHAR ANGAAN-only rules.
+- Uses these new paths only:
+  /angaanCo/catalog
+  /angaanCo/orders
+  /angaanCo/customRequests
+  /angaanCo/settings
+- Does not migrate, copy, delete or expose Diet Delight health/client records.
+- Public order submissions use Firebase Anonymous Authentication.
+- Admin panel uses Firebase Email/Password Authentication and is restricted to UID:
+  9rqRlQhcC1Mh1unXpnQgZ6N9Cc23
+
+IMPORTANT BEFORE PUBLISHING
+1. In Firebase Console > Project settings > General > Your apps, create/register a Web App if one does not already exist.
+2. Copy its Firebase web config into BOTH firebase-config.js files. Replace every PASTE_* value.
+3. In Firebase Console > Authentication > Sign-in method, enable Email/Password and Anonymous.
+4. Confirm the existing admin account signs in with UID exactly 9rqRlQhcC1Mh1unXpnQgZ6N9Cc23. Do not create a new admin UID unless you also update the rules and admin config.
+5. Back up your current Realtime Database rules first.
+6. Publish firebase-database-rules.json as the complete Realtime Database rules document only if you intend to replace Diet Delight rules with GHAR ANGAAN rules. This is an GHAR ANGAAN-only full replacement. Diet Delight rule definitions are not included.
+7. Deploy public website and admin panel. Protect the admin deployment with your hosting access controls too.
+8. Test anonymous order creation, admin login, product add/edit/delete, and order status updates.
+
+SECURITY NOTES
+- Never paste a Firebase service-account private key into firebase-config.js.
+- Firebase web config is not a password, but database security depends on Authentication and Rules.
+- This is a full rules replacement. Diet Delight rule definitions are intentionally removed from this file.
+- The package does not deploy rules or change your live Firebase project automatically.
+- Admin account UID is taken from the Firebase rules file you supplied. If that account is not available in Authentication, the admin panel will deny access until you confirm the correct UID.
+- Before real customer use, add App Check, abuse/rate limiting and a secure server-side order/payment verification workflow.

@@ -1,0 +1,145 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "angaanCo": {
+      ".read": false,
+      ".write": false,
+      "catalog": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === '9rqRlQhcC1Mh1unXpnQgZ6N9Cc23'",
+        ".indexOn": [
+          "category",
+          "active",
+          "updatedAt"
+        ],
+        "$productId": {
+          ".validate": "newData.hasChildren(['name','category','price','cost','packagingCost','targetProfit','pack','stock','active','updatedAt']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 140 && (newData.child('category').val() === 'Home Essentials' || newData.child('category').val() === 'Kitchen Essentials' || newData.child('category').val() === 'Cleaning & Utility' || newData.child('category').val() === 'Tech & Stationery' || newData.child('category').val() === 'Hair Accessories' || newData.child('category').val() === \"Men's Jewellery\" || newData.child('category').val() === 'Home Décor') && newData.child('price').isNumber() && newData.child('price').val() >= 70 && newData.child('cost').isNumber() && newData.child('cost').val() >= 0 && newData.child('packagingCost').isNumber() && newData.child('packagingCost').val() >= 0 && newData.child('targetProfit').isNumber() && newData.child('targetProfit').val() >= 100 && newData.child('price').val() >= newData.child('cost').val() + newData.child('packagingCost').val() + newData.child('targetProfit').val() && newData.child('pack').isString() && newData.child('pack').val().length <= 100 && newData.child('stock').isNumber() && newData.child('stock').val() >= 0 && newData.child('active').isBoolean() && newData.child('updatedAt').isNumber()",
+          "image": {
+            ".validate": "newData.isString() && newData.val().length <= 2000"
+          },
+          "tag": {
+            ".validate": "newData.isString() && newData.val().length <= 80"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          },
+          "cost": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "packagingCost": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "targetProfit": {
+            ".validate": "newData.isNumber() && newData.val() >= 100"
+          },
+          "pack": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "price": {
+            ".validate": "newData.isNumber() && newData.val() >= 70"
+          },
+          "stock": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "active": {
+            ".validate": "newData.isBoolean()"
+          },
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 140"
+          },
+          "category": {
+            ".validate": "newData.isString() && (newData.val() === 'Home Essentials' || newData.val() === 'Kitchen Essentials' || newData.val() === 'Cleaning & Utility' || newData.val() === 'Tech & Stationery' || newData.val() === 'Hair Accessories' || newData.val() === \"Men's Jewellery\" || newData.val() === 'Home Décor')"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber()"
+          }
+        }
+      },
+      "orders": {
+        ".read": "auth != null && auth.uid === '9rqRlQhcC1Mh1unXpnQgZ6N9Cc23'",
+        ".indexOn": [
+          "createdAt",
+          "status",
+          "phone"
+        ],
+        "$orderId": {
+          ".write": "auth != null && (auth.uid === '9rqRlQhcC1Mh1unXpnQgZ6N9Cc23' || (!data.exists() && auth.provider === 'anonymous' && newData.child('createdBy').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['customer','phone','address','pin','items','subtotal','paymentPreference','status','createdAt','createdBy']) && newData.child('customer').isString() && newData.child('customer').val().length > 0 && newData.child('customer').val().length <= 120 && newData.child('phone').isString() && newData.child('phone').val().length >= 10 && newData.child('phone').val().length <= 15 && newData.child('address').isString() && newData.child('address').val().length <= 700 && newData.child('pin').isString() && newData.child('pin').val().length <= 12 && newData.child('items').hasChildren() && newData.child('subtotal').isNumber() && newData.child('subtotal').val() >= 0 && (newData.child('paymentPreference').val() === 'UPI' || newData.child('paymentPreference').val() === 'Cash on delivery') && newData.child('createdAt').isNumber() && newData.child('createdBy').isString()",
+          "customer": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+          },
+          "phone": {
+            ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 15"
+          },
+          "address": {
+            ".validate": "newData.isString() && newData.val().length <= 700"
+          },
+          "pin": {
+            ".validate": "newData.isString() && newData.val().length <= 12"
+          },
+          "subtotal": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "paymentPreference": {
+            ".validate": "newData.val() === 'UPI' || newData.val() === 'Cash on delivery'"
+          },
+          "status": {
+            ".validate": "newData.val() === 'Pending' || (auth != null && auth.uid === '9rqRlQhcC1Mh1unXpnQgZ6N9Cc23')"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "createdBy": {
+            ".validate": "newData.isString()"
+          },
+          "items": {
+            ".validate": "newData.hasChildren()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "customRequests": {
+        ".read": "auth != null && auth.uid === '9rqRlQhcC1Mh1unXpnQgZ6N9Cc23'",
+        ".indexOn": [
+          "createdAt",
+          "status"
+        ],
+        "$requestId": {
+          ".write": "auth != null && (auth.uid === '9rqRlQhcC1Mh1unXpnQgZ6N9Cc23' || (!data.exists() && auth.provider === 'anonymous' && newData.child('createdBy').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['customer','phone','details','status','createdAt','createdBy']) && newData.child('customer').isString() && newData.child('customer').val().length > 0 && newData.child('customer').val().length <= 120 && newData.child('phone').isString() && newData.child('phone').val().length >= 10 && newData.child('phone').val().length <= 15 && newData.child('details').isString() && newData.child('details').val().length > 0 && newData.child('details').val().length <= 1200 && newData.child('createdAt').isNumber() && newData.child('createdBy').isString()",
+          "customer": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+          },
+          "phone": {
+            ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 15"
+          },
+          "details": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1200"
+          },
+          "status": {
+            ".validate": "newData.val() === 'New' || newData.val() === 'Contacted' || newData.val() === 'Quoted' || newData.val() === 'Completed'"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "createdBy": {
+            ".validate": "newData.isString()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "settings": {
+        ".read": "auth != null && auth.uid === '9rqRlQhcC1Mh1unXpnQgZ6N9Cc23'",
+        ".write": "auth != null && auth.uid === '9rqRlQhcC1Mh1unXpnQgZ6N9Cc23'"
+      }
+    }
+  }
+}
